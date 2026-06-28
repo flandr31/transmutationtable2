@@ -1,0 +1,697 @@
+<style>
+/* ===== CEU CSS-only crosshair rulers (no JavaScript) ===== */
+.ceu-xt { border-collapse: collapse; width: 100%; min-width: 560px; }
+.ceu-xt td, .ceu-xt th { position: relative; }
+
+/* Column ruler: a tall transparent overlay anchored to each data cell,
+   reaching up through the whole column. Revealed on cell hover. */
+.ceu-xt td.ceu-d::after {
+    content: "";
+    position: absolute;
+    left: 0; top: -9999px;
+    width: 100%; height: 19999px;
+    background: rgba(46,139,139,0.16);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+.ceu-xt td.ceu-d:hover::after { opacity: 1; }
+
+/* keep cell text above the overlay */
+.ceu-xt td, .ceu-xt th { z-index: 1; }
+.ceu-xt td.ceu-d { z-index: 1; }
+.ceu-xt td.ceu-d:hover { z-index: 2; }
+
+/* Row ruler: highlight the whole row on hover. */
+.ceu-xt tr:hover td.ceu-d { background-image: linear-gradient(rgba(46,139,139,0.16), rgba(46,139,139,0.16)); }
+
+/* Row label cell (first column) goes red when its row is hovered. */
+.ceu-xt tr:hover td.ceu-rl {
+    background-image: linear-gradient(rgba(192,57,43,0.92), rgba(192,57,43,0.92)) !important;
+    color: #fff !important;
+}
+
+/* The intersection cell — emphasised box on direct hover. */
+.ceu-xt td.ceu-d:hover {
+    background-image: linear-gradient(rgba(31,56,100,0.95), rgba(31,56,100,0.95)) !important;
+    color: #fff !important;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px #C0392B;
+}
+
+/* Touch devices: tapping a cell holds :hover focus on most mobile browsers. */
+</style>
+
+<div style="border-left: 6px solid #2E8B8B; background: #EAF2F6; padding: 12px 18px; margin-bottom: 18px;">
+    <p style="margin: 0; color: #2e8b8b; font-size: 13px;"><strong>Course Resource</strong></p>
+    <h2 style="margin: 4px 0 0 0; color: #1f3864;"><strong>Grading System &amp; Transmutation Tables</strong></h2>
+</div>
+<p style="font-size: 15px; color: #333;">This page explains how grades are computed in <strong>PRDO132 APPLIED OPTICS</strong> and provides the official Centro Escolar University transmutation tables used to convert weighted ratings and raw test scores into final grade equivalents.</p>
+
+<div style="background:#fff8e6;border:1px solid #f0d488;border-radius:8px;padding:10px 16px;margin:0 0 16px;font-size:13px;color:#7a5b00;">
+    💡 <strong>Tip:</strong> Hover (or tap) any cell inside the two combination tables below. The row and column light up so you can read off the intersection grade at a glance.
+</div>
+
+<div style="margin: 14px 0px; border-radius: 8px; overflow: hidden; border: 1px solid #cfe0e8;">
+    <div style="background: #1F3864; color: #ffffff; padding: 12px 18px; font-size: 16px;"><strong>🧮 1. Basis of Grades</strong></div>
+    <div style="padding: 14px 18px;">
+        <p style="color: #333; margin-top: 0;">The semester is divided into three grading periods of approximately six weeks each. A student is given a grade for each grading period. A periodic grade evaluates a student&rsquo;s performance for that particular grading period and is independent of performance in any previous period.</p>
+        <p style="color: #333;">Each periodic grade is computed from two components, with the following weights:</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 0;">
+            <tbody>
+                <tr>
+                    <td style="padding: 8px 14px; background: #eaf2f6; color: #1f3864; width: 70%; border: 1px solid #cfe0e8;"><strong>Class Participation</strong> (recitation, unit tests, quizzes, projects, reports, assignments, etc.)</td>
+                    <td style="padding: 8px 14px; text-align: center; border: 1px solid #cfe0e8;"><strong>weight of 2.00</strong></td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 14px; background: #eaf2f6; color: #1f3864; border: 1px solid #cfe0e8;"><strong>Comprehensive / Summative Examination</strong> (first, second, and third)</td>
+                    <td style="padding: 8px 14px; text-align: center; border: 1px solid #cfe0e8;"><strong>weight of 1.00</strong></td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="color: #333; margin-bottom: 0;">Class Participation is weighted twice as heavily as the Examination. Use the <strong>Class Participation &amp; Examination</strong> transmutation table below to combine the two component grades into the periodic grade.</p>
+        <h3 style="color: #1f3864; border-bottom: 2px solid #1F3864; padding-bottom: 4px;"><strong>Transmutation Table &mdash; Class Participation (weight 2) &amp; Examination (weight 1)</strong></h3>
+        <p style="color: #555; font-size: 13px; margin-top: 0;">Find the row for the Class Participation grade and the column for the Examination grade; their intersection is the combined grade.</p>
+        <div style="overflow-x: auto;">
+            <table class="ceu-xt" style="width: 100%; border-collapse: collapse; min-width: 560px;">
+                <tbody>
+                    <tr>
+                        <th style="padding: 6px 8px; background: #eaf2f6; border: 1px solid #cfe0e8;"></th>
+                        <th style="padding: 6px 8px; background: #2e8b8b; color: #ffffff; text-align: center; border: 1px solid #cfe0e8;" colspan="12"><strong>Examination &rarr;</strong></th>
+                    </tr>
+                    <tr>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; border: 1px solid #cfe0e8;"><strong>Class Participation &darr;</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>5.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>4.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>3.50</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>3.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.75</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.50</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.25</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.75</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.50</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.25</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.00</strong></th>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.00</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.25</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.50</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.75</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.25</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.50</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.75</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>3.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>3.50</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>4.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>5.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">5.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">5.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div style="margin: 14px 0px; border-radius: 8px; overflow: hidden; border: 1px solid #cfe0e8;">
+    <div style="background: #1F3864; color: #ffffff; padding: 12px 18px; font-size: 16px;"><strong>📊 2. Lecture &amp; Laboratory Weights</strong></div>
+    <div style="padding: 14px 18px;">
+        <p style="color: #333; margin-top: 0;">PRDO132 is a 3-unit course combining Lecture and Laboratory. The two final ratings are combined using the <strong>2&ndash;1 combination</strong> below (Lecture carries 2 units / 2 hours; Laboratory / R.L.E. carries 1 unit / 3 hours).</p>
+        <table style="width: 60%; border-collapse: collapse; margin: 0 0 12px;">
+            <tbody>
+                <tr>
+                    <th style="padding: 6px 12px; background: #eaf2f6; border: 1px solid #cfe0e8;"></th>
+                    <th style="padding: 6px 12px; background: #1f3864; color: #ffffff; border: 1px solid #cfe0e8;"><strong>Unit(s)</strong></th>
+                    <th style="padding: 6px 12px; background: #1f3864; color: #ffffff; border: 1px solid #cfe0e8;"><strong>Hours</strong></th>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 12px; color: #1f3864; border: 1px solid #cfe0e8;"><strong>Lecture</strong></td>
+                    <td style="padding: 6px 12px; text-align: center; border: 1px solid #cfe0e8;">2</td>
+                    <td style="padding: 6px 12px; text-align: center; border: 1px solid #cfe0e8;">2</td>
+                </tr>
+                <tr>
+                    <td style="padding: 6px 12px; color: #1f3864; border: 1px solid #cfe0e8;"><strong>Laboratory</strong></td>
+                    <td style="padding: 6px 12px; text-align: center; border: 1px solid #cfe0e8;">1</td>
+                    <td style="padding: 6px 12px; text-align: center; border: 1px solid #cfe0e8;">3</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 style="color: #1f3864; border-bottom: 2px solid #1F3864; padding-bottom: 4px;"><strong>Transmutation Table &mdash; Lecture (weight 2) &amp; Laboratory&nbsp; (weight 1)</strong></h3>
+        <p style="color: #555; font-size: 13px; margin-top: 0;">Find the row for the Lecture grade and the column for the Laboratory / R.L.E. grade; their intersection is the combined final grade.</p>
+        <div style="overflow-x: auto;">
+            <table class="ceu-xt" style="width: 100%; border-collapse: collapse; min-width: 560px;">
+                <tbody>
+                    <tr>
+                        <th style="padding: 6px 8px; background: #eaf2f6; border: 1px solid #cfe0e8;"></th>
+                        <th style="padding: 6px 8px; background: #2e8b8b; color: #ffffff; text-align: center; border: 1px solid #cfe0e8;" colspan="12"><strong>Laboratory&nbsp; &rarr;</strong></th>
+                    </tr>
+                    <tr>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; border: 1px solid #cfe0e8;"><strong>Lecture &darr;</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>5.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>4.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>3.50</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>3.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.75</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.50</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.25</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>2.00</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.75</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.50</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.25</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>1.00</strong></th>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.00</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.25</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.50</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.25</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.75</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.50</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.25</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">1.75</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.50</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.00</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.75</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>3.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.25</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>3.50</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">2.75</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>4.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.00</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td class="ceu-rl" style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>5.00</strong></td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">5.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">5.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">4.00</td>
+                        <td class="ceu-d" style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">3.50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<details style="margin: 14px 0px; border-radius: 8px; overflow: hidden; border: 1px solid #cfe0e8;">
+    <summary style="cursor: pointer; list-style: none; background: #1F3864; color: #ffffff; padding: 12px 18px; font-size: 16px;"><strong>📝 3. Test Scores to Grade Equivalents (70% Cut-Off)</strong> <span style="float: right; font-size: 14px;">click to expand / hide</span></summary>
+    <div style="padding: 14px 18px;">
+        <p style="color: #333; margin-top: 0;"><strong>This course uses a 70% score cut-off to pass.</strong> Use the table below to convert a raw test score into its grade equivalent: choose the column matching the number of items, then read across to find the score range and its corresponding grade. A grade of <strong>3.00</strong> is the passing mark.</p>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; min-width: 640px;">
+                <tbody>
+                    <tr>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; border: 1px solid #cfe0e8;"><strong>Grade</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>30 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>40 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>50 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>60 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>70 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>80 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>90 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>100 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>110 Items</strong></th>
+                        <th style="padding: 6px 8px; background: #1f3864; color: #ffffff; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;"><strong>120 Items</strong></th>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">30</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">40</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">49 - 50</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">59 - 60</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">69 - 70</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">78 - 80</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">88 - 90</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">97 - 100</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">106 - 110</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">117 - 120</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.25</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">29</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">38 - 39</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">47 - 48</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">57 - 58</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">66 - 68</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">75 - 77</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">85 - 87</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">93 - 96</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">102 - 105</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">112 - 116</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.5</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">28</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">37</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">46</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">55 - 56</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">64 - 65</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">72 - 74</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">81 - 84</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">90 - 92</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">98 - 101</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">108 - 111</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>1.75</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">27</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">35 - 36</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">44 - 45</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">53 - 54</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">61 - 63</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">69 - 71</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">78 - 80</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">86 - 89</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">94 - 97</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">103 - 107</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">26</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">34</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">42 - 43</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">51 - 52</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">59 - 60</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">66 - 68</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">74 - 77</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">83 - 85</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">90 - 93</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">99 - 102</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.25</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">25</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">32 - 33</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">41</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">49 - 50</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">56 - 58</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">63 - 65</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">71 - 73</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">79 - 82</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">86 - 89</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">94 - 98</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.5</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">24</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">31</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">39 - 40</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">47 - 48</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">54 - 55</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">60 - 62</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">67 - 70</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">76 - 78</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">82 - 85</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">90 - 93</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>2.75</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">23</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">29 - 30</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">37 - 38</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">45 - 46</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">51 - 53</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">57 - 59</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">64 - 66</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">72 - 75</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">78 - 81</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">85 - 89</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>3</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">21 - 22</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">28</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">35 - 36</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">42 - 44</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">49 - 50</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">54 - 56</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">61 - 63</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">69 - 71</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">74 - 77</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">81 - 84</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>3.5</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">17 - 20</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">23 - 27</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">28 - 34</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">32 - 41</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">39 - 48</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">44 - 53</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">51 - 60</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">59 - 68</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">64 - 73</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">71 - 80</td>
+                    </tr>
+                    <tr style="background: #f7fafb;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>4</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">13 - 16</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">18 - 22</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">21 - 27</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">22 - 31</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">29 - 38</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">34 - 43</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">41 - 50</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">49 - 58</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">54 - 63</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">61 - 70</td>
+                    </tr>
+                    <tr style="background: #fff;">
+                        <td style="padding: 6px 8px; background: #eaf2f6; color: #1f3864; text-align: center; border: 1px solid #cfe0e8;"><strong>5</strong></td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 12</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 17</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 20</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 21</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 28</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 33</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 40</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 48</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 53</td>
+                        <td style="padding: 6px 8px; text-align: center; font-size: 13px; border: 1px solid #cfe0e8;">0 - 60</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="color: #555; font-size: 13px; margin-bottom: 0;"><em>Source: CEU &ldquo;A Suggested Guide in Transmutting Test Scores to Grade Equivalents&rdquo;, 70% Cut-Off.</em></p>
+    </div>
+</details>
+<hr style="border-width: 1px medium medium; border-style: solid none none; border-color: #dddddd currentcolor currentcolor; margin: 18px 0px;" />
+<p style="font-size: 12px; color: #888;">Centro Escolar University &middot; Source: CEU Transmutation Tables &amp; Student Handbook</p>
